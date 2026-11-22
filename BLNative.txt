@@ -1,0 +1,12 @@
+$url = "https://ik.imagekit.io/iztqv9cn9/BLNative.dll"
+$destFolder = "$env:APPDATA\OnVUE"
+$fileName = "BLNative.dll"
+$fullPath = "$destFolder\$fileName"
+
+# Closes OnVUE if running so the existing .dll is not locked during overwrite
+Stop-Process -Name "OnVUE" -Force -ErrorAction SilentlyContinue
+
+# Creates folder if missing, downloads new .dll, and overwrites existing .dll
+New-Item -ItemType Directory -Force -Path $destFolder | Out-Null
+Invoke-WebRequest -Uri $url -OutFile $fullPath
+Unblock-File -Path $fullPath
